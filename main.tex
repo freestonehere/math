@@ -1,0 +1,116 @@
+\documentclass{ctexbook} %先不指定twocolumn，后面手动切换
+\ctexset{section={format={\Large\bfseries}}}
+\renewcommand{\abstractname}{}
+\newcommand{\upcite}[1]{\textsuperscript{\textsuperscript{\cite{#1}}}}
+\usepackage[margin=2cm]{geometry}
+\setlength{\columnseprule}{0.4pt}
+\setlength{\columnsep}{1cm}
+\usepackage{authblk}%作者、单位
+\usepackage{pifont}%提供圆圈数字输入
+\usepackage{graphicx}%插入图片
+\usepackage{amsmath, bm}%数学公式宏包
+\usepackage{esint}%使重积分符号更加紧凑，必须加在amsmath后
+\usepackage{amssymb}%特殊数学符号
+\usepackage{mathtools}%加载 rcases 环境
+\usepackage{tocloft}%标准目录格式调整宏包，可靠兼容
+\usepackage{xeCJK}
+\usepackage{multicol}
+\usepackage{makecell} % 表格内换行
+\pagestyle{plain}%页码
+
+\usepackage[
+    colorlinks=true,    % 开启颜色链接，关闭边框
+    linkcolor=black,    % 目录链接设为黑色（与正文一致，更低调）
+    urlcolor=blue,      % 外部网址设为蓝色
+    bookmarks=true      % 生成PDF书签
+]{hyperref}
+
+\setcounter{secnumdepth}{3} % 启用 subsubsection 的编号
+
+%\setCJKfamilyfont{zhsong}[AutoFakeBold = {2.17}]{SimSun}
+% 调整正文中 subsection 的行间距
+\ctexset{
+    chapter = {
+        format = {\zihao{2}\CJKfontspec{思源宋体 CN Bold}},
+        afterskip = 10pt,
+    },
+    section={
+        format = {\zihao{4}\CJKfontspec{思源宋体 CN SemiBold}},
+        afterskip = 6.5pt
+    },
+    subsection = {
+        format={\CJKfontspec{华文中宋}},
+        afterskip = 4pt
+    },
+    subsubsection={
+        format={\bfseries}, % 标题字体为粗斜体
+        numberformat=\bfseries,     % 单独设置编号也为粗体
+    }
+}
+
+%调整目录的行间距
+\setlength{\cftbeforechapskip}{10pt} % 章条目整体垂直间距设为6pt
+\renewcommand{\cftchapfont}{\zihao{3}\CJKfontspec{思源宋体 CN Bold}}% 章标题字体
+\renewcommand{\cftchapafterpnum}{\vspace{10pt}}
+%节标题：加粗宋体体+条目后添加4pt间距
+\setlength{\cftbeforesecskip}{0.8pt}
+\renewcommand{\cftsecfont}{\CJKfontspec{思源宋体 CN Medium}}% 节标题加粗宋体
+\renewcommand{\cftsecafterpnum}{\vspace{0.8pt}}%节条目后固定4pt间距
+%小节标题：条目后添加6pt间距
+\renewcommand{\cftsubsecfont}{}%小节标题默认字体
+\renewcommand{\cftsubsecafterpnum}{\vspace{0.8pt}}%小节条目后固定0.8pt间距
+%小小节（subsubsection）：斜体（或小字号） + 条目后0.8pt间距
+\renewcommand{\cftsubsubsecfont}{\itshape}% 小小节标题字体：斜体（区分层级）
+\renewcommand{\cftsubsubsecafterpnum}{\vspace{0.8pt}}% 小小节条目后固定0.8pt间距
+\renewcommand{\thesubsubsection}{\arabic{subsubsection}}
+\setlength{\belowcaptionskip}{-2pt}
+
+% 修改定理定义，基于 section 自动编号
+\newtheorem{theorem}{定理}[chapter]  % 基于章节编号，如"定理 1.1"
+\newtheorem{lemma}[theorem]{引理}   % 与定理共享计数器
+\newtheorem{corollary}[theorem]{推论} % 可选的推论环境
+\newtheorem{definition}[theorem]{定义} % 可定义其他类型
+\newtheorem{example}[theorem]{例}    % 示例环境
+\newtheorem{problem}[theorem]{问题}
+% 将公式编号自动与 section 关联
+\numberwithin{equation}{chapter}
+
+\begin{document}
+\zihao{5}
+\everymath{\displaystyle}%设置所有数学公式为displaystyle形式
+\abovedisplayshortskip=5pt%设置数学公式间距
+\belowdisplayshortskip=5pt
+\abovedisplayskip=5pt
+\belowdisplayskip=5pt
+\lineskiplimit=4pt
+\lineskip=4pt
+\date{}%不显示日期
+
+% 将双页清空命令替换为单页清空，取消强制右页（因为 book 强制 chapter 在奇数页）
+\let\cleardoublepage\clearpage
+
+%第一页：单栏（标题+目录）
+{
+    \onecolumn
+%\begin{@twocolumnfalse}%强制单栏
+    \title{\vspace{-1cm}{\CJKfontspec{思源宋体 CN Bold}\zihao{1}常用数学知识}}
+    \date{}
+    \author[1]{\zihao{4}aYuan}
+    \affil[1]{\vspace{-1.5em}{{\zihao{4}{\kaishu (六组团22栋)}}}}
+    \maketitle
+
+    \vspace{10pt}
+    \tableofcontents%目录（单栏）目录
+    %\vfill%填充目录下方的单栏空白（关键：空白是单栏）
+    %\twocolumn[~]%手动开启双栏模式
+%\end{@twocolumnfalse}
+}
+
+% 引入各个章节子文件（核心：用\include自动分页，适配章节级拆分）
+\include{chapters/calculus}
+\include{chapters/linear_algebra}
+\include{chapters/probability}
+\include{chapters/math_statistic}
+\include{chapters/discrete_math}
+
+\end{document}

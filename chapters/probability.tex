@@ -1,0 +1,358 @@
+\chapter{概率论}
+\section{一维随机变量及其分布}
+\subsection{描述：分布列、分布律、分布函数、密度函数}
+\begin{equation}
+    \text{描述}
+    \begin{cases}
+        \text{离散型随机变量} \\
+        \text{连续型随机变量}
+    \end{cases}
+\end{equation}
+
+\begin{equation}
+    \text{分布函数}
+    \begin{cases}
+        \text{离散：} \text{作差} \Rightarrow \text{得到~概率值} \\
+        \text{连续：} \text{求导} \Rightarrow \text{得到~密度函数}
+    \end{cases}
+\end{equation}
+
+\subsection{随机变量的性质}
+\begin{equation}
+    \text{随机变量的性质}
+    \begin{cases}
+        \text{离散型随机变量} \\
+        \text{连续型随机变量}
+    \end{cases}
+\end{equation}
+
+\begin{equation}
+    \text{分布函数的性质}
+    \begin{cases}
+        \text{离散型随机变量} \\
+        \text{连续型随机变量}
+    \end{cases}
+\end{equation}
+
+\subsection{随机变量的分布（具体公式在数字特征那一节）}
+\begin{equation}
+    \text{随机变量的分布}    
+    \begin{cases}
+        \text{离散型随机变量} 
+        \begin{cases}
+            \text{两点分布} \\
+            \text{二项分布} \\
+            \text{几何分布} \\
+            \text{泊松分布}
+        \end{cases} \\
+        \text{连续型随机变量}
+        \begin{cases}
+            \text{均匀分布} \\
+            \text{指数分布} \\
+            \text{正态分布}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{一维随机变量之间的关联}
+\begin{problem}
+    已知 $Y = f(X)$，求 $Y$ 的概率分布。
+\end{problem}
+
+\clearpage
+
+\section{二维随机变量及联合分布}
+\subsection{二维随机变量的定义}
+\begin{definition}
+    2 ~个随机变量组成的向量 ~叫~ 二维随机变量 ~$(X, Y)$ \newline
+    发现：有点像一元函数 $\longrightarrow$ 二元函数的推广！
+\end{definition}
+联合分布律、联合分布函数、联合密度函数
+
+\subsection{性质}
+\begin{equation}
+    \text{性质}
+    \begin{cases}
+        \text{随机变量的性质}
+        \begin{cases}
+            \text{离散} \\
+            \text{连续}
+        \end{cases} \\
+        \text{联合分布函数的定义} \\
+        \text{联合分布函数的性质}
+        \begin{cases}
+            \text{离散} \\
+            \text{连续}
+        \end{cases}        
+    \end{cases}
+\end{equation}
+
+\subsection{二维随机变量的边缘分布}
+\begin{equation}
+    \text{边缘分布}
+    \begin{cases}
+        \begin{cases}
+            \text{离散} \\
+            \text{连续}
+        \end{cases} \\
+        \text{注意}
+        \begin{cases}
+            \text{联合分布可以唯一确定 2 个边缘分布} \\
+            \text{但反之不行（与 2 个边缘分布之间的相关性有关！）}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{二维正态分布}
+\begin{equation}
+    \text{二维正态分布}
+    \begin{cases}
+        (X, Y) \sim N(\mu_1, \mu_2; \sigma_1, \sigma_2; \rho) \\
+        \begin{cases}
+            \text{二维正态可唯一确定 2 个一维分布，但反之不行} \\
+            \text{如果 ~$\rho$~ 已知，则 2 个一维正态可确定 1 个二维正态分布}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{2 个随机变量的独立性}
+\begin{equation}
+    \text{独立性}
+    \begin{cases}
+        X Y \text{相互独立} \Leftrightarrow P\{X \leqslant x; Y \leqslant y \} = P\{ X \leqslant x \} P\{ Y \leqslant y \} \\
+        \text{即}
+        \begin{cases}
+            \text{分布函数}~~ F_{XY}(x, y) = F_{X}(x) F_Y(y) \\
+            \text{分布律}~~ P\{ X = x_i, Y = y_i \} = P\{ X = x_i \} P\{ Y = y_i \} \\
+            \text{密度函数}~~ \rho_{XY}(x, y) = \rho_X(x) \rho_Y(y)
+        \end{cases} \\
+        \text{注意}
+        \begin{cases}
+            \text{密度函数（被积函数）可以有有限个不相等，即，可以不处处相等} \\
+            \text{但分布函数、分布律（积分结果）必须处处相等}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{随机变量的条件分布}
+\begin{equation}
+    \begin{cases}
+        \text{定义}
+        \begin{cases}
+            \text{分布律}~ P\{ X = x_i | Y = y_j \} = \frac{P\{ X = x_i , Y = y_j \}}{ P\{Y = y_j\} } \\
+            \text{密度函数}~ \rho(x|y) = \frac{\rho(x, y)}{\rho(y)} \\
+            \text{对条件密度积分，得到条件概率} P\{ X \leqslant x_i | Y = y \} = \int_{-\infty}^{x} \rho(x|y) \,dx 
+        \end{cases} \\
+        \begin{cases}
+            \text{条件分布一般不用分布函数，只用密度函数} \\
+            \begin{cases}
+            \text{密度函数的切片不除以边缘密度} \\
+            \text{但是条件密度不需要除以边缘密度}
+            \end{cases}
+        \end{cases} \\
+        \text{注意：条件分布是一维分布，不论} \begin{cases} \text{离散型} \\ \text{or} \\ \text{连续型} \end{cases}\text{，另一随机变量都应当取定值}
+    \end{cases}
+\end{equation}
+
+\subsection{随机变量和的分布}
+\begin{equation}
+    \text{务必明确：随机变量的}
+    \begin{cases}
+        \begin{rcases}
+        \text{和}~ X + Y \\
+        \text{差}~ X - Y \\
+        \text{积}~ X Y \\
+        \text{商}~ \frac{X}{Y}
+        \end{rcases} \text{其实都是一维随机变量，不是二维随机变量！}
+    \end{cases}
+\end{equation}
+
+\section{随机变量的数字特征}
+\subsection{离散型随机变量的数字特征}
+
+\begin{table}[htbp]
+  \centering
+  \hspace*{-1.2cm}
+  \renewcommand{\arraystretch}{1.3} % 调整表格行高，放大 2 倍
+  \begin{tabular}{|c|c|c|c|c|}
+    \hline
+     & 0-1 分布（两点分布） & 二项分布 & 几何分布 & 泊松分布 \\
+    \hline
+     & $X \sim B(1, p)$ & $X \sim B(n, p)$ & $X \sim Geo(p)$ & $X \sim P(\lambda)$ \\
+    \hline
+    分布律 & $P\{ X = k \} = \begin{cases} 
+        p, & k = 1 \\ 
+        1-p, & k = 0 \\ 
+        0, & \text{其他} 
+        \end{cases}$ & 
+    \makecell{$P\{ X = k \} = C_{n}^{k} p^k (1-p)^{n-k}$ \\ 
+    $k = 0, 1, 2, \cdots, n$} & 
+    \makecell{$P\{X = k\} = (1-p)^{k-1}p$ \\ 
+    $k = 1, 2, \cdots, n$} & 
+    \makecell{$P\{ X = k \} = \frac{\lambda^k}{k!} e^{-\lambda}$ \\ 
+    $k = 0,1,2,\cdots$, n} \\
+    \hline
+    期望 & $p$ & $np$ & $\frac{1}{p}$ & $\lambda$ \\
+    \hline
+    方差 & $p(1-p)$ & $np(1-p)$ & $\frac{1-p}{p^2}$ & $\lambda$ \\
+    \hline
+  \end{tabular}
+  \caption{离散型随机变量的数字特征}
+  \label{tab:discrete_var}
+\end{table}
+
+\clearpage
+
+\subsection{连续型随机变量的数字特征}
+\begin{table}[htbp]
+  \centering
+  \hspace*{-1.2cm}
+  \renewcommand{\arraystretch}{2} % 调整表格行高，放大 2 倍
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+     & 指数分布 & 均匀分布 & 正态分布 \\
+    \hline
+     & $X \sim Exp(\lambda)$ & $X \sim U(a, b)$ & $X \sim N(\mu, \sigma^2)$ \\
+    \hline
+    密度函数 & $\rho(x) = \begin{cases} 
+        \lambda e^{-\lambda x}, & x \geqslant 0 \\ 
+        0, & x < 0 
+        \end{cases}$ & 
+    \makecell{$F(x) = \begin{cases}
+        \frac{1}{b-a}, & a \leqslant x \leqslant b \\
+        0, & \text{其他}
+        \end{cases}$} & 
+    \makecell{$\rho(x) = \frac{1}{\sigma \sqrt{2 \pi}} e^{\frac{-(x-\mu)^2}{2\sigma^2}}$ \\
+        $(-\infty < x < +\infty)$
+        } \\
+    \hline
+    分布函数 & $F(x) = \begin{cases} 
+        1 - e^{-\lambda x}, & x \geqslant 0 \\ 
+        0, & x < 0 
+        \end{cases}$ & 
+    \makecell{$F(x) = \begin{cases}
+        \frac{x-a}{b-a}, & a \leqslant x \leqslant b \\
+        0, & \text{其他}
+        \end{cases}$} & 
+    \makecell{} \\
+    \hline
+    期望 & $\frac{1}{\lambda}$ & $\frac{a+b}{2}$ & $\mu$ \\
+    \hline
+    方差 & $\frac{1}{\lambda^2}$ & $\frac{(b-a)^2}{12}$ & $\sigma^2$ \\
+    \hline
+  \end{tabular}
+  \caption{连续型随机变量的数字特征}
+  \label{tab:continuous_var}
+\end{table}
+
+\subsection{数学期望}
+\begin{equation}
+    \text{数学期望}
+    \begin{cases}
+        \text{离散型是无穷级数} \\
+        \text{连续型是广义积分} \\
+        \Rightarrow \text{随机变量的数学期望不一定存在} \\
+        \Rightarrow \text{无穷级数 / 广义积分~ 绝对收敛时，期望才存在}
+    \end{cases}
+\end{equation}
+
+\subsection{期望和方差的性质}
+\begin{equation}
+    \begin{cases}
+    \text{期望的性质}
+    \begin{cases}
+        \text{常数}
+        \begin{cases}
+            \begin{aligned}
+            \text{常数也是随机变量，} \\
+            \text{它的期望是它本身}~~~ &E(C) = C \\
+            \text{常数方差为 0}~~~ &D(C) = 0
+            \end{aligned}
+        \end{cases} \\
+        \begin{aligned}
+        \text{C 为常数，X 为随机变量}~~~ &E(CX) = CE(X) \\
+        \text{和的期望 = 期望的和}~~~ &E(X + Y) = E(X) + E(Y) \\
+        \text{若 X Y 为相互独立的随机变量}~\Rightarrow~ &E(XY) = E(X)E(Y) ~~~\text{（但反之不成立）}\\
+        \end{aligned}
+    \end{cases} \\
+    \text{方差的性质}
+    \begin{cases}
+        \text{若 X Y 相互独立} \Rightarrow D(X \pm Y) = D(X) + D(Y) \\
+        D(X) = E(X^2) - (E(X))^2
+    \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{切比雪夫不等式}
+\begin{theorem}
+    若 X 存在数学期望 $E(X) = \mu, D(X) = \sigma^2$，则对于任意正数 $\varepsilon$，
+    \begin{equation}
+        P\{ |X - \mu| \geqslant \varepsilon \} \leqslant \frac{\sigma^2}{\varepsilon^2}
+    \end{equation}
+    \begin{equation*}
+        \begin{cases}
+            \text{在分布未知的情况下，仅根据~期望~与~方差~，就估算出随机变量偏离均值的概率} \\
+            \text{是后面大数定律的基础}
+        \end{cases}
+    \end{equation*}
+\end{theorem}
+
+\subsection{随机变量的矩}
+\begin{equation}
+    \begin{cases}
+        \text{k 阶原点矩}
+        \begin{cases}
+            \alpha_k = E(X^k)
+        \end{cases} \\
+        \text{k 阶中心矩}
+        \begin{cases}
+            \mu_k = E[~(X - E(X))^k~]
+        \end{cases} \\
+        \begin{cases}
+            \text{矩的本质就是 $x^k$ 的均值} \\
+            \text{期望就是一阶原点矩} \\
+            \text{方差就是二阶中心矩}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{协方差与相关系数}
+\begin{equation}
+    \begin{cases}
+        \text{协方差}
+        \begin{cases}
+            \text{刻画二维随机变量之间的关系，仅靠 ~期望~和~方差~还不够，于是引入 ~协方差} \\
+            \begin{aligned}
+            Cov(X, Y) &= E\{~ [~X-E(X)~][~Y-E(Y)~] ~\} \\
+                &= E(XY) - E(X)E(Y)
+            \end{aligned} \\
+            \text{计算性质}
+            \begin{cases}
+                Cox(X, Y) = Cov(Y, X) \\
+                Cov(aX, bY) = ab ~Cov(X, Y) \\
+                Cov(X_1 + X_2, Y) = Cov(X_1, Y) + Cov(X_2, Y) \\
+                D(X \pm Y) = D(X) + D(Y) \pm 2 ~Cov(X, Y)
+            \end{cases}
+        \end{cases} \\
+        \text{相关系数}
+        \begin{cases}
+            \text{刻画~线性~相关程度} \\
+            \rho_{XY} = \frac{Cov(X, Y)}{\sigma_X \sigma_Y} ~~~ -1 \leqslant \rho_{XY} \leqslant 1\\
+            \text{独立与相关}
+            \begin{cases}
+                \text{不相关} \Leftrightarrow \rho_{XY} = 0 \\
+                \text{独立} ^{\Rightarrow}_{\nLeftarrow} \text{不相关} \\
+                \text{其实好理解}
+                \begin{cases}
+                    \text{独立是概率密度上的关系} \\
+                    \text{相关是均值上的关系}
+                \end{cases} \\
+                \text{可以既不独立，又不相关}
+            \end{cases}
+        \end{cases}
+    \end{cases}
+\end{equation}

@@ -1,0 +1,992 @@
+\chapter{线性代数}
+
+\section{行列式}
+\subsection{行列式的计算}
+\subsection{行列式的性质 + 伴随矩阵（克拉默法则）}
+\subsubsection{伴随矩阵的计算}
+\begin{equation}
+    \begin{aligned}
+        \!\!\!\!\!\!
+        \text{已知 A 是 n 阶可逆矩阵，则有：} \\
+        \begin{cases}
+        &AA^{*} = A^{*}A = |A|I ~\text{（伴随矩阵的定义）}\\
+        &|A^{*}| = |A|^{n - 1} \\
+        &(kA)^{*} = k^{n - 1}A^{*} \\
+        &(A^{T})^{*} = (A^{*})^{T} \\
+        &(A^{*})^{*} = |A|^{n - 2}A
+        \end{cases}
+    \end{aligned}
+\end{equation}
+\clearpage
+
+\section{矩阵的秩}
+\subsection{矩阵秩的概念}
+
+%嵌入图片
+%\begin{figure}[htbp]
+%    \centering
+%    \includegraphics[width=0.7\textwidth,keepaspectratio]{D://common-project/Math/线性代数/02-秩/01.jpg} % 同目录图片，占页宽70%
+%    \caption{矩阵秩的概念}
+%    \label{pic:math_summary}
+%\end{figure}
+
+\subsection{矩阵秩的计算}
+
+\subsection{矩阵秩的性质}
+\subsubsection{关于秩的不等式串}
+
+\begin{theorem}
+    关于秩的不等式如下：其中核心是第 2 个花括号的公式。\newline
+    由第 2 个花括号可以推出第 1 个花括号 ~和~ 第 3 个花括号。
+    \begin{equation}
+        \begin{cases}
+        \begin{aligned}
+            \begin{cases}
+                R(A) + R(B) - n ~\leqslant~ R(AB) ~\leqslant~ min \{R(A), R(B)\} \\
+                min \{R(A), R(B)\} ~\leqslant~ max\{ R(A), R(B)\} \\
+                \text{本花括号中，A 是 m} \times \text{n 型矩阵} \\ 
+                \text{B 是 n} \times \text{s 型矩阵}
+            \end{cases} \\
+
+            \begin{cases}
+                max\{ R(A), R(B)\}  ~\leqslant~ &R(A, B) ~\leqslant~ R(A) + R(B) ~\leqslant~ n + R(AB) \\
+                &R(A \pm B) ~\leqslant~ R(A) + R(B)
+            \end{cases} \\
+
+            \text{由第 2 个花括号第 2 行公式}
+            \begin{cases}
+                ~\Rightarrow~ &R(A - B) + R(B) ~\geqslant~ R(A) \\
+                ~\Rightarrow~ &R(A - B) \geqslant R(A) - R(B) \\
+                &\text{（没看错，减号不带绝对值）}
+            \end{cases} \\
+
+        \end{aligned}
+        \end{cases}
+    \end{equation}
+\end{theorem}
+
+\subsubsection{注意事项中，关于秩的不等式}
+\begin{equation}
+    R(A^{T}A) = R(AA^{T}) = R(A)
+\end{equation}
+
+\section{几何空间}
+\subsection{向量之间的关系}
+
+\subsection{平面方程}
+
+\subsection{两平面交线的方向向量}
+
+\subsection{直线方程}
+
+\subsection{直线之间的位置关系}
+
+\clearpage
+
+\section{n 维向量空间}
+\subsection{n 维向量空间}
+
+\subsection{向量组的线性相关性}
+
+\subsubsection{向量组的线性组合}
+\begin{definition}
+    \begin{equation*}
+        \beta ~=~ k_1 \alpha_1 ~+~ k_2 \alpha_2 ~+~ \cdots ~+~ k_n \alpha_n
+    \end{equation*}
+    有解 $\Rightarrow ~\beta$ 可以由 A 表出（也就是说：$k_i$ 可以为 $0$） 
+\end{definition}
+
+\subsubsection{向量组线性相关的概念}
+\begin{definition}
+    设有向量组 $~\alpha_1, ~\alpha_2, ~\cdots~, \alpha_n$ ，若存在一组不全为 0 的数 $k_1, ~k_2, ~···~, k_n$ ，使得
+    \begin{align*}
+        k_1~\alpha_1 ~+~ k_2~\alpha_2 ~+~ \cdots ~+~k_n\alpha_n = 0
+    \end{align*}
+    则称 $~\alpha_1, ~\alpha_2, ~\cdots~ \alpha_n$ 线性相关；\newline
+    否则，则称它们线性无关，即仅当 $~k_1 ~=~ k_2 ~=~ \cdots ~=~ k_n ~$ 上式才成立.
+\end{definition}
+
+\subsubsection{向量组线性相关的判定}
+
+\begin{theorem}
+    设 $~\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_n~$ 为列向量组，
+    \begin{align*}
+        A = (\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_n), ~X = (x_1, ~x_2, ~\cdots, ~x_n)^{T}
+    \end{align*}
+    则 $~\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_n~$ 线性相关 $\Leftrightarrow AX = 0$ 有非零解 $\Leftrightarrow R(A) < n$
+\end{theorem}
+
+\begin{corollary}
+    线性相关 $\Leftrightarrow$ $|A| = 0$
+\end{corollary}
+
+\begin{corollary}
+    设 $\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_m$ 是一个 n 维向量组，若 $m > n$，则该向量组线性相关. \newline
+    （向量个数 $>$ 向量维数）
+\end{corollary}
+
+\subsubsection{线性相关性的几个基本结论}
+\begin{equation}
+    \begin{cases}
+    \text{部分与整体}
+        \begin{cases}
+        \text{部分相关，则整体相关} \\
+        \text{整体无关，则部分无关}
+        \end{cases} \\
+    \text{延长与缩短}
+        \begin{cases}
+        \text{原来相关，则缩短相关} \\
+        \text{原来无关，则延长无关}
+        \end{cases} \\
+    \text{矩阵的行初等变换不改变其列向量组的线性相关性} \\
+    \text{方阵 A 有 |A| = 0，则方阵 A 的列向量组线性相关} \\
+    \text{向量个数} > \text{维数，则线性相关} \\
+    \text{向量组中有零向量，则这组向量线性相关}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsubsection{证明线性相关性的思路总结}
+\begin{equation}
+    \begin{cases}
+        \text{定义} 
+            \begin{cases}
+                \text{方程形式} 
+                    \begin{cases}
+                    AX = 0 ~\text{有非零解} \\                        
+                    \end{cases} \\
+                \text{矩阵形式}
+                    \begin{cases}
+                    R(A) < r
+                    \end{cases}
+            \end{cases} \\
+        \text{线性相关性的几条结论}
+            \begin{cases}
+                \text{部分与整体}
+                    \begin{cases}
+                    \text{部分相关，则整体相关} \\
+                    \text{整体无关，则部分无关}
+                    \end{cases} \\
+                \text{延长与缩短}
+                    \begin{cases}
+                    \text{原来相关，则缩短相关} \\
+                    \text{原来无关，则延长无关}
+                    \end{cases} \\
+                \text{向量个数 > 维数，则线性相关} \\
+                \text{向量组中有零向量，则这组向量线性相关} \\
+                \text{方阵 A 有 |A| = 0，则方阵 A 的列向量组线性相关} \\
+                \text{矩阵的行初等变换不改变其列向量组的线性相关性}
+            \end{cases} \\
+        \text{定理}
+            \begin{cases}
+                \alpha_1, ~\alpha_2, ~\cdots, ~\alpha_m ~(m \geqslant 2) ~\text{线性相关} \Leftrightarrow \text{至少有 1 个向量能被其他 m - 1 个向量线性表出}\\
+                \alpha_1, ~\alpha_2, ~\cdots, ~\alpha_m \text{线性无关，}\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_m, ~\beta ~\text{线性相关} \Rightarrow \beta \text{可被其他向量线性表出，且表达式唯一}\\
+                \text{矩阵的行初等变换不改变其列向量组的线性相关性} \\
+                \text{极大无关组判定} 
+                    \begin{cases}
+                    \text{由于极大无关组与原向量组等价} \\
+                    \text{因此，只需保证极大无关组之间线性相关，则原向量组之间也线性相关}
+                    \end{cases}
+            \end{cases} \\
+        \text{注意：常用假设、反证}
+    \end{cases}
+\end{equation}
+
+\subsection{向量组的秩与极大无关组}
+
+\subsubsection{极大无关组的概念}
+\begin{definition}
+    极大无关组的概念：\newline
+        1. 原向量组中，有 $r$ 个向量线性无关 \newline
+        2. 原向量组中，任意 $r + 1$ 个向量线性相关 \newline
+    则 ~这 r 个向量是原向量组的一个极大无关组。
+\end{definition}
+
+\begin{corollary}
+    极大无关组的充要条件 ~是~ 原向量组中每个向量均可由它线性表出。
+\end{corollary}
+
+\begin{corollary}
+    若要求列向量组的极大无关组，则可进行行初等变换，主元所在的列就是极大无关组。
+\end{corollary}
+
+\begin{corollary}
+    向量组的任何一个极大无关向量组 ~都与~ 这个向量组本身等价。
+\end{corollary}
+
+\begin{equation}
+    \begin{aligned}
+        \text{对于极大无关组概念的理解}
+        \begin{cases}
+            \text{排除无效方程，只留下极大无关组} \\
+            AB~ \text{可被} ~A~ \text{表出} ~(AX = AB ~\text{有非零解}) \\
+            \text{向量组的任一极大无关组都与向量组本身等价}
+        \end{cases}
+    \end{aligned}
+\end{equation}
+
+\clearpage
+
+\subsubsection{极大无关组的定理和相关结论}
+
+\begin{equation}
+    \begin{aligned}
+        \begin{cases}
+            \text{向量组等价} %
+            \begin{cases}
+                \text{定义：A 和 B 可以相互表出，则向量组 A B 等价} \\
+                \text{向量组等价的充要条件：如果 A B 维数相同，则} A \cong B ~\Leftrightarrow~ R(A) = R(B) = R(A|B) \\
+                \text{向量组不等价的充要条件：如果 A 可由 B 表出，则} ~R(B) = R(B|A) > R(A) \\
+                \Rightarrow \text{秩相同的两个向量组不一定等价！}
+            \end{cases} \\
+            \text{矩阵等价}
+            \begin{cases}
+                \text{定义：A B 是两个同型矩阵，A 经过有限次初等变换化为 B，则矩阵 A B 等价} \\
+                \text{矩阵等价的充要条件：如果 A B 是同型矩阵，则矩阵 A B 等价} \Leftrightarrow R(A) = R(B)
+            \end{cases}
+        \end{cases}
+    \end{aligned}
+\end{equation}
+
+\begin{equation}
+    \begin{aligned}
+        \text{定理}
+        \begin{cases}
+            \text{定理 1：初等变换不改变秩，初等变换不改变线性相关性} \\
+            \text{定理 2：矩阵 A 的秩 = A 行向量组的秩 = A 列向量组的秩} \\
+            \text{定理 3：A 被 B 表出，A 无关，则 A 向量少}~(r \leqslant s) \\
+            \text{（注意定理 3 不是秩，是向量组中向量的个数。这里的 A B 也都是向量组，不是矩阵）} \\
+            \text{定理 3 相关}
+            \begin{cases}
+                \Leftrightarrow \text{定理 3 的等价说法是：多被少表出，多必相关}~(r > s) \\
+                \Rightarrow \text{推论 1：两个等价的线性无关向量组所含向量个数相等（反证法）} \\
+                \Rightarrow \text{推论 2：A 被 B 表出，则 A 秩小} \\
+                \Rightarrow \text{推论 3：任意 2 个等价的向量组必有相同的秩} \\
+            \end{cases} \\
+            \text{定理 4：极大无关组不含水分} \\
+            \text{定理 4 的数学表述：设} \alpha_{j1}, ~\alpha_{j2}, ~\cdots, ~\alpha_{jr}~ \text{是} ~\alpha_{1}, ~\alpha_{2}, ~\cdots, ~\alpha_{s}~ \text{的线性无关部分组} \\
+            \text{则它是极大无关组} \Leftrightarrow ~\alpha_{1}, ~\alpha_{2}, ~\cdots, ~\alpha_{s}~ \text{的每个向量均可由} ~\alpha_{j1}, ~\alpha_{j2}, ~\cdots, ~\alpha_{jr}~ \text{表出} \\
+        \end{cases}
+    \end{aligned}
+\end{equation}
+
+\clearpage
+
+\subsubsection{\texorpdfstring{$R^n$ 的基、维数与坐标}{R^n 的基、维数与坐标}}
+\begin{equation}
+    \begin{aligned}
+        \begin{cases}
+            \text{基}
+            \begin{cases}
+                \text{概念：}R^n~ \text{的一个极大无关组称为 n 维向量空间} ~R^n~ \text{的一组基} \\
+                \text{单位向量组} ~\varepsilon_1, ~\varepsilon_2, ~\cdots, ~\varepsilon_n~ \text{称为一组标准基} \\
+            \end{cases} \\
+            \text{维数}
+            \begin{cases}
+                \text{概念：} R^n ~\text{的极大无关组所含的向量个数}
+            \end{cases} \\
+            \text{坐标}
+            \begin{cases}
+                R^n ~\text{的任意两组基都是等价的} \\
+                \text{过渡矩阵}
+                \begin{cases}
+                    \text{概念}
+                    \begin{cases}
+                    \text{因此对于两组基} ~\beta_1, ~\beta_2, ~\cdots, ~\beta_n~~~~ \alpha_1, ~\alpha_2, \cdots, ~\alpha_n~ \\
+                    \text{存在可逆矩阵（过渡矩阵） C 使得} ~B = AC
+                    \end{cases} \\
+
+                    \text{乘法与初等变换}
+                    \begin{cases}
+                    \text{左乘行变换，右乘列变换} ~~\text{例子：} Ax^{T} = b \\
+                    \text{一个行向量 A 乘一个列向量} ~x^T \text{，得到一个实数 b} \\
+                    \Rightarrow \text{右乘一个向量相当于对 A 的列做线性组合}
+                    \end{cases} \\
+
+                    \text{求解}
+                    \begin{cases}
+                    \text{求过渡矩阵时，右乘过渡矩阵：旧基 C = 新基(便于求解未知矩阵~C)} \\
+                    \text{用过渡矩阵时，左乘过渡矩阵：$C^{-1}$ 旧坐标 = 新坐标} \\
+                    \text{总之一个原则：旧基~旧坐标 = 新基~新坐标} \\
+                    \Rightarrow \text{旧基~$C \cdot C^{-1}$~旧坐标 = 新基~新坐标}
+                    \end{cases}
+                \end{cases}
+            \end{cases}
+        \end{cases}
+    \end{aligned}
+\end{equation}
+
+\subsection{线性方程组解的结构}
+
+\begin{equation}
+    \begin{cases}
+        \text{齐次}
+        \begin{cases}
+            AX = 0 \\
+            \text{只有齐次线性方程组才有基础解系，非齐次没有基础解析} \\
+            \text{基础解系的 3 个条件}
+            \begin{cases}
+                \text{解向量个数}~ n - r ~~\text{n = 未知数个数，r = R(A)} \\
+                \text{线性无关} \\
+                \text{解向量} 
+            \end{cases} \\
+            \text{解向量}
+            \begin{cases}
+                dim W = n - R(A) \\
+                \text{解向量个数 就是 自由未知量个数}
+            \end{cases}
+        \end{cases} \\
+        \text{非齐次}
+        \begin{cases}
+            \text{通解 = 1 个特解 + 导出组的基础解系的线性组合} \\
+            \gamma ~=~ \gamma_0 ~+~ k_1\xi_1 ~+~ k_2\xi_2 ~+~ \cdots ~+~ k_n\xi_n 
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\section{特征值与特征向量}
+
+\subsection{特征值与特征向量}
+\subsubsection{引入}
+\begin{definition}
+    n 阶方阵 A，n 维非零向量 $\alpha$ ，实数 $\lambda$，满足（保持共线，只伸缩，不旋转）
+    \begin{equation*}
+        A \alpha = \lambda \alpha
+    \end{equation*}
+    则：$\lambda$ 为特征值，$A$ 为特征矩阵（特征值 $\lambda$ 可以为 $0$，n 维列向量不能为 $0$）
+\end{definition}
+
+\begin{equation}
+    \text{必须方阵}
+    \begin{cases}
+        \text{逆矩阵} \\
+        \text{矩阵的幂} \\
+        \text{行列式} \\
+        \text{特征值} \\
+        \text{正交矩阵}
+    \end{cases}
+\end{equation}
+
+\subsubsection{特征值计算步骤}
+\begin{equation}
+    \begin{aligned}    
+    \begin{cases}
+        ~1. &\text{由于} (\lambda I - A) \alpha = 0 \text{，所以，让行列式}~ |\lambda I - A| = 0 \\
+        &\text{求出所有相异特征根}~ \lambda_1, ~\lambda_2, ~\cdots, ~\lambda_k \\
+        ~2. &\text{对于每个特征值} ~\lambda_i~ \text{，解线性方程组}~ (\lambda I - A) X = 0 \\
+        &\text{该齐次线性方程组的基础解系就是对应特征值} ~\lambda_i~ \text{的特征向量的极大无关组} \\
+        &\text{令}~ \alpha_i ~=~ k_1 \alpha_{i1} ~+~ k_2 \alpha_{i2} ~+~ \cdots ~+~ k_r \alpha_{ir}~~ (k_1, ~k_2, ~\cdots, ~k_r~ \text{不全为 0}) \\
+        &\text{事实上，$\alpha_i$ 都是对应} ~\lambda_i~ \text{的特征向量。} ~\text{基础解系只是极大无关组而已！}
+    \end{cases}
+    \end{aligned}
+\end{equation}
+
+\subsubsection{特征值的代数重数与几何重数}
+\begin{equation}
+    \begin{cases}
+        \text{特征多项式：}&f_A(\lambda) = |\lambda I - A| = (\lambda-\lambda_1)^{k_1} (\lambda-\lambda_2)^{k_2} \cdots (\lambda-\lambda_r)^{k_r} \\
+        \lambda_i \text{的代数重数} = &k_i \\
+        \lambda_i \text{的几何重数} = &\lambda_i ~\text{特征子空间的维数} = (\lambda_i I - A) X = 0 ~\text{基础解系的个数} \\
+        &\text{又有：对于} (\lambda_i I - A) X = 0 ~~~~ dimW = n - R(\lambda_i I - A) \\
+        \text{不等式：}& \text{对于同一特征值，} ~~1 \leqslant \text{几何重数} \leqslant \text{代数重数}
+    \end{cases}
+\end{equation}
+
+\subsubsection{特征向量的性质}
+\begin{equation}
+    \begin{aligned}
+        \begin{cases}
+            ~1. &\text{同一特征值对应的特征向量的极大无关组线性无关。（因为要找基础解系！）} \\
+            ~2. &\text{不同特征值对应的特征向量也线性无关。}
+        \end{cases}
+    \end{aligned}
+\end{equation}
+
+\clearpage
+
+\subsubsection{特征多项式}
+\begin{definition}
+    将行列式~ $|\lambda I - A|$ ~称为矩阵~ A ~的特征多项式，记为 $f_A(\lambda)$，即：
+    \begin{equation*}
+        f_A(\lambda) = |\lambda I - A|
+    \end{equation*}
+\end{definition}
+
+\begin{equation}
+    \begin{aligned}
+        \text{性质}
+        \begin{cases}
+            (\lambda I - A) X = 0 \\
+            \text{方阵与特征值}
+            \begin{cases}
+                ~1. &|A| = \lambda_1 \lambda_2 \cdots \lambda_n ~\text{特征值之积 = 行列式} \\
+                &\Rightarrow \text{方阵可逆 ~等价于~ 所有特征值全不为 0} \\
+                ~2. &\lambda_1 + \lambda_2 + \cdots + \lambda_n = a_{11} + a_{22} + \cdots + a_{nn} = tr(A) ~~\text{(行列式的迹)} \\
+                &\text{特征值之和 = 对角元之和} \\
+            \end{cases} \\
+            \text{多项式理论}
+            \begin{cases}
+                \text{整系数多项式的整数根一定是常数项的整数因子} \\
+                \Rightarrow \text{判断某些矩阵是否具有整数特征值}
+            \end{cases} \\
+            \text{其他}
+            \begin{cases}
+                \text{1. n 阶方阵最多有 n 个特征值（全是单重特征根）} \\
+                \text{2. A 的所有特征值互异} ~\Rightarrow~ \text{A 恰有 n 个线性无关的特征向量。反之则不成立。} \\
+                ~~~~~~~~~ \text{（因为一个特征值对应多个特征向量）}\\
+                \text{3. 每个特征值的代数重数都等于几何重数} ~\Leftrightarrow~ \text{方阵 A 恰好有 n 个线性无关的特征向量} \\
+                \text{4. 若}~ R(A) = 1 ~\text{，则 A 的一个特征值为}~ tr(A) \text{，其余特征值均为~} 0.
+            \end{cases}
+        \end{cases}
+    \end{aligned}
+\end{equation}
+
+\begin{theorem}
+    已知 $A\alpha = \lambda \alpha$，下面是部分特殊矩阵的特征值
+    \begin{equation*}
+        \begin{cases}
+            \text{特殊矩阵的特征值：根据 定义 和 行列式 计算} \\
+            \text{特殊向量的特征向量：根据定义} A\alpha = \lambda \alpha \text{计算}
+        \end{cases}
+    \end{equation*}
+\end{theorem}
+
+\begin{table}[htbp]  % [htbp]是浮动体位置可选参数，控制排版优先级
+  \centering  % 表格居中（可选，优化排版）
+  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+    \hline
+    矩阵 & $aA+bI$ & $A^k$ & $f(A)$ & $A^{-1}$ & $A^{*}$ & $P^{-1}AP$ & $A^{T}$ \\
+    \hline
+    特征值 & $a\lambda+b$ & $\lambda^k$ & $f(\lambda)$ & $\frac{1}{\lambda}$ & $\frac{|A|}{\lambda}$ & $\lambda$ & $\lambda$ \\
+    \hline
+    特征向量 & $\alpha$ & $\alpha$ & $\alpha$ & $\alpha$ & $\alpha$ & $P^{-1}\alpha$ & 无关系 \\
+    \hline
+  \end{tabular}
+  \caption{特殊矩阵的特征值}  % 正确：嵌套在table浮动体内部
+  \label{tab:eigenevalue}  % 可选：添加标签，用于后续交叉引用（如\ref{tab:student}）
+\end{table}
+
+\clearpage
+
+\subsection{矩阵的相似对角化}
+\subsubsection{相似矩阵的概念}
+\begin{definition}
+    对于 n 阶矩阵 A B，若存在可逆矩阵 P，使得
+    \begin{equation*}
+        P^{-1}AP = B
+    \end{equation*}
+    则称 A 与 B 相似，记为 $A \thicksim  B$
+\end{definition}
+
+\subsubsection{相似矩阵的性质}
+\begin{equation}
+    \begin{cases}
+        ~1. &\text{相似矩阵具有相同的特征多项式} \\
+        &\Rightarrow \text{相似矩阵具有相同的特征值，不同的特征向量} \\
+        &\Rightarrow \text{相似矩阵具有相同的行列式和迹} \\
+        ~2. &\text{由于乘以可逆矩阵不改变秩} \\
+        &\Rightarrow \text{相似矩阵必然等价，即}~ R(A) = R(B) \\
+    \end{cases}
+\end{equation}
+
+\begin{problem}
+    如果 $A$ 的特征值中存在 $k$ 个 $0$，则 $R(A) = n - k$ 吗？
+    \begin{equation}
+        \begin{cases}
+            \begin{aligned}
+            \text{若 A } \sim \text{对角阵，}&\text{则}~ R(A) = n - k \\
+            &\text{（因为乘以可逆矩阵不改变秩的大小）}
+            \end{aligned} \\
+            \text{若 A } \nsim \text{对角阵，} \text{则}~ R(A) \geqslant n - k
+        \end{cases}
+    \end{equation}
+\end{problem}
+
+\subsubsection{如何判定相似矩阵}
+\begin{equation}
+    \text{已知同阶方阵 A B}
+    \begin{cases}
+        \begin{aligned}
+        ~1.~ &\text{A B 均可相似对角化，且它们均相似于同一个矩阵，} \text{则}~ A \sim B\\
+        &\Rightarrow  \text{A B 都是对称阵，且特征值相同，} \text{则}~ A \sim B\\
+        ~2.~ &\text{如果}~ A \sim C, B \sim C, \text{由传递性，则，}~ A \sim B
+        \end{aligned}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsubsection{矩阵的相似对角化}
+\begin{equation}
+    \!\!\!\!\text{相关定理} \\
+    \begin{cases}
+        \text{主对角元 = 特征值（必要条件）}
+        \begin{cases}
+        \text{由于} ~|\lambda I - A| = 0, \\ \Rightarrow
+            \begin{cases}
+            \text{上三角} \\
+            \text{下三角} \\
+            \text{对角阵}
+            \end{cases}
+        \text{的 ~全部特征值~ 就是 ~它们的全部主对角元}
+        \end{cases} \\
+
+        \text{和对角阵相似}
+        \begin{cases}
+            \text{对角阵的主对角元可能为 ~0，但非主对角元一定为 ~0} \\
+
+            \text{充要 1}
+            \begin{cases}
+                \text{n 阶方阵能和对角阵相似的~充要条件~是：} \\
+                \text{A 有 n 个线性无关的特征向量。}^{\nRightarrow}_{\nLeftarrow} ~\text{A 的列向量组线性无关。} \\
+                \text{一定分清特征向量 ~和~ 列向量} \\
+                \text{A 的列向量组线性无关}
+                \begin{cases}
+                    \Leftrightarrow |A| \neq 0 \\ 
+                    \Leftrightarrow \text{A 的所有特征值均非零} \\
+                    \nRightarrow \text{A 有 n 个线性无关的特征向量}
+                \end{cases}
+            \end{cases} \\
+
+            \text{充要 2}
+            \begin{cases}
+                \text{n 阶方阵能和对角阵相似的~充要条件~是：} \\
+                \text{A 的每一个 $k_i$ 重特征值 $\lambda_i, ~(\lambda_i - A) X = 0$~ 的基础解系有 $k_i$ 个解向量}
+            \end{cases}
+        \end{cases}\\
+
+        \text{特征向量无关}
+        \begin{cases}
+            \begin{aligned}
+            \text{已知：}&\lambda_1, ~\lambda_2, ~\cdots, ~\lambda_m~ \text{是矩阵 A 的互异特征值，} \\
+            &\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_m~ \text{是矩阵 A 分别对应这些特征值的特征向量} \\
+            \text{则} \Rightarrow & \alpha_1, ~\alpha_2, ~\cdots, ~\alpha_m~ \text{线性无关} \\
+            &\text{（不同特征值对应的特征向量线性无关）}
+            \end{aligned} \\
+            \text{推论}
+            \begin{cases}
+                \begin{aligned}
+                \text{推论 1：}&\text{n 阶方阵 A 的特征值都是单重特征根} \\
+                \Rightarrow &\text{A 有 n 个互异特征值。} ~(\text{因为}~ f_A(\lambda) = (\lambda-\lambda_1)(\lambda-\lambda_2)\cdots(\lambda-\lambda_n)) \\
+                \Rightarrow &\text{A 能与对角阵相似}
+                \end{aligned} \\
+                
+                \begin{aligned}
+                \text{推论 2：}&\text{已知}~\lambda_1, ~\lambda_2, ~\cdots, ~\lambda_k ~\text{是矩阵 A 的互异特征值，} \\
+                &\alpha_{i1}, ~\alpha_{i2}, ~\cdots, ~\alpha_{ir_i} \text{是对应特征值} ~\lambda_i~ \text{的特征向量，} \\
+                \Rightarrow &\text{则} ~\alpha_{11}, ~\cdots, ~\alpha_{1r_1}, ~\cdots, ~\alpha_{k1}, ~\cdots, ~\alpha_{kr_k} \text{也线性相关。} \\
+                &\text{（不同特征值对应的特征向量线性无关）}
+                \end{aligned} \\
+
+                \text{例子：方阵 A}
+                \begin{cases}
+                    \begin{rcases}
+                    \lambda_1~\text{(几何重数 2 重)}
+                    \begin{cases}
+                        \begin{rcases}
+                        \text{特征向量} ~\alpha_{11} \\
+                        \text{特征向量} ~\alpha_{12}
+                        \end{rcases} \text{无关} \\
+                    \end{cases} \\
+                    \lambda_2~\text{(几何重数 3 重)}
+                    \begin{cases}
+                        \begin{rcases}
+                        \text{特征向量} ~\alpha_{21} \\
+                        \text{特征向量} ~\alpha_{22} \\
+                        \text{特征向量} ~\alpha_{23}
+                        \end{rcases} \text{无关}
+                    \end{cases}
+                    \end{rcases} \text{无关}
+                \end{cases}
+            \end{cases}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{n 维向量空间的正交性}
+\subsubsection{n 维向量的正交性}
+\begin{definition}
+    若向量 $\alpha$ 与 $\beta$ 内积为零，即 $(\alpha, \beta) = 0$，则称 $\alpha$ 与 $\beta$ 正交。
+\end{definition}
+
+\begin{corollary}
+    零向量与任何向量正交。
+\end{corollary}
+
+\begin{definition}
+    若向量组 $\alpha_1, ~\alpha_2, ~\cdots, ~\alpha_n$~ 中任意两个向量都~正交~且~不含零向量，\newline
+    则称 $\alpha_1, ~\alpha_1, ~\cdots, ~\alpha_n$ 为正交向量组。
+\end{definition}
+
+\begin{corollary}
+    正交向量组是线性无关的。
+\end{corollary}
+
+\begin{definition}
+    每个向量长度都为 1 的正交向量组~叫做~标准正交向量组。\newline
+    标准正交向量组~也叫~规范正交向量组。
+\end{definition}
+
+\subsubsection{施密特正交化方法}
+把一组线性无关的向量组~变为~标准正交基。
+
+\begin{equation}
+    \begin{cases}
+        \alpha_1, ~\alpha_2, ~\cdots, ~\alpha_n ~\Rightarrow~ \beta_1, ~\beta_2, ~\cdots, \beta_n ~\Rightarrow~ \gamma_1, ~\gamma_2, ~\cdots, ~\gamma_n \\
+        \alpha \Rightarrow \beta ~\text{正交化}
+        \begin{cases}
+            \text{总公式：}\beta_s = \alpha_s - \frac{(\alpha_s, \beta_1)}{(\beta_1, \beta_1)}\beta_1 - \frac{(\alpha_s, \beta_2)}{(\beta_2, \beta_2)}\beta_2 - \cdots - \frac{(\alpha_s, \beta_{s-1})}{\beta_{s-1}, \beta_{s-1}}\beta_{s-1} \\
+            \text{记忆}
+            \begin{cases}
+                \beta_s = \alpha_s - k_1 \beta_1 - k_2 \beta_2 - \cdots - k_{s-1} \beta_{s-1} \\
+                \text{$k_i$ ~是~ $\alpha_s$~ 在 ~$\beta_{i}$~ 上的投影}
+            \end{cases}
+        \end{cases} \\
+        \beta \Rightarrow \gamma ~\text{单位化}
+        \begin{cases}
+            \gamma_i = \frac{\beta_i}{||\beta_i||} \\
+            \gamma ~\text{就是与 $\alpha$ 等价的标准正交向量组！}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{正交矩阵}
+\begin{equation}
+    \begin{cases}
+        \text{定义}
+        \begin{cases}
+            \text{n 阶实矩阵 $A$ 满足}~ A^{T}A = AA^{T} = I \\
+            \text{则称 A 为正交矩阵} 
+        \end{cases} \\
+        \text{性质}
+        \begin{cases}
+            A^{-1} = A^{T} \\
+            |A| = \pm 1 \\
+            \text{若 A B 都是 n 阶正交矩阵，则 AB 也是正交矩阵} \\
+            \text{n 阶矩阵 A 为正交矩阵} \Leftrightarrow \text{A 的行（列）向量组是标准正交向量组}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{实对称矩阵的相似对角化}
+\begin{equation}
+    \text{定理}
+    \begin{cases}
+        \text{定理 1：实对称矩阵的特征值都是实数} \\
+        \text{定理 2：设 A 是一个实对称矩阵，那么对应于 A 的不同特征值的特征向量彼此正交} \\
+        \text{定理 2 例子：实对称矩阵 A}
+            \begin{cases}
+                \begin{rcases}
+                \lambda_1~\text{(几何重数 2 重)}
+                \begin{cases}
+                    \begin{rcases}
+                    \text{特征向量} ~\alpha_{11} \\
+                    \text{特征向量} ~\alpha_{12}
+                    \end{rcases} \text{无关} \\
+                \end{cases} \\
+                \lambda_2~\text{(几何重数 3 重)}
+                \begin{cases}
+                    \begin{rcases}
+                    \text{特征向量} ~\alpha_{21} \\
+                    \text{特征向量} ~\alpha_{22} \\
+                    \text{特征向量} ~\alpha_{23}
+                    \end{rcases} \text{无关}
+                \end{cases}
+                \end{rcases} \text{正交}
+            \end{cases} \\
+        \begin{aligned}
+            \text{定理 3：对于任意 n 阶实对称矩阵 A，}&\text{必存在一个正交矩阵 C，使得}~ \\ 
+            &C^{T}AC = C^{-1}AC = \text{对角阵} \\
+            \Rightarrow~ &\text{实对称矩阵必然可以相似对角化} \\
+            \Rightarrow~ &\text{实对称矩阵有 n 个线性无关的特征向量} \\
+            \Rightarrow~ &\text{实对称矩阵的每个特征值，其代数重数都等于几何重数} \\ 
+        \end{aligned}
+    \end{cases}
+\end{equation}
+
+\begin{table}[htbp]  % [htbp]是浮动体位置可选参数，控制排版优先级
+  \centering  % 表格居中（可选，优化排版）
+  \begin{tabular}{|c|c|c|c|c|c|c|}
+    \hline
+    $A, B$ & $A+B$ & $kA$ & $AB$ & $A^{T}$ & $A^{-1}$ & $A^{*}$ \\
+    \hline
+    对称 & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\times \\ (AB = BA)}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ \\
+    \hline
+    正交 & $\makecell{\times \\ \text{ }}$ & $\makecell{\times \\ (k = \pm 1)}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ \\
+    \hline
+    正定 & $\makecell{\surd \\ \text{ }}$ & $\makecell{\times \\ (k > 0)}$ & $\makecell{\times \\ \text{(未必对称)}}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ & $\makecell{\surd \\ \text{ }}$ \\
+    \hline
+  \end{tabular}
+  \caption{特殊矩阵的对称、正交、正定性}  % 正确：嵌套在table浮动体内部
+  \label{tab:positive_definite}  % 可选：添加标签，用于后续交叉引用（如\ref{tab:student}）
+\end{table}
+
+\begin{equation}
+    \makecell{\text{记忆技巧} \\ \text{对于}~ A^{-1}, ~A^{T}, ~A^{*}}
+    \begin{cases}
+        \text{原矩阵正交时} 
+        \begin{cases}
+            \text{正交~暗含~$|A| = \pm 1$的条件} \\
+            \text{对于正交矩阵：} A^{-1} = A^{T} = A^{*}
+        \end{cases} \\
+        \text{原矩阵正定时：用特征值速记}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\section{二次型与二次曲面}
+
+\subsection{实二次型及其标准形}
+
+\subsubsection{二次型及其矩阵表示}
+\begin{definition}
+    已知：方阵 A，列向量 X
+    \begin{equation*}
+        \begin{aligned}
+        f(X) &= X^{T} A X ~(A^{T} = A) \\
+        \text{一个实数}~&= \text{一行 $\times$ 方阵 $\times$ 一列}
+        \end{aligned}
+    \end{equation*}
+    \begin{equation}
+        \begin{cases}
+            \text{实对称矩阵 A 称为二次型 $f(X)$ 的矩阵} \\
+            \text{实对称矩阵 A 的秩称为二次型 $f(X)$ 的秩} \\
+            \text{二次型 $f(X)$ 与矩阵 $A$ 相互是唯一确定的}
+        \end{cases}
+    \end{equation}
+\end{definition}
+
+\begin{equation}
+    \makecell{\text{二次型} \\ \text{常用结论}}
+    \begin{cases}
+        \begin{aligned}
+        X^{T} A X = X^{T} B X ~~&\Rightarrow~~ A = B \\
+        X^{T} A X = O ~~&\Rightarrow~~ A = O
+        \end{aligned}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsubsection{用配方法 and 正交变换化二次型为标准形}
+\begin{equation}
+    \begin{cases}
+        \text{概念}
+        \begin{cases}
+            \text{标准形：} d_1 y_1^2 + d_2 y_2^2 + \cdots + d_n y_n^2 \\
+            \text{规范形：} y_1^2 + \cdots + y_p^2 - y_{p+1}^2 - \cdots - y_r^2 \\
+            \text{任何一个二次型的规范形是唯一的} \\
+            \begin{cases}
+                \text{正惯性指数 = p} \\
+                \text{负惯性指数 = r - p}~ ^{\text{可逆变换不改变二次型的秩}}_{~~~~~~~ \Longrightarrow}\\
+                \text{符号差 = 2p - r}
+            \end{cases}
+            \begin{cases}
+                \begin{rcases}
+                \text{秩 r} \\
+                \text{正惯性指数} \\
+                \text{负惯性指数}
+                \end{rcases} \text{知二求三~(正 + 负 = 秩)}
+            \end{cases}
+        \end{cases} \\
+        \text{配方法}
+        \begin{cases}
+            \text{定理：任何一个二次型都可通过配方法化为标准形} \\
+            \text{配方法只可判定类型，但形状会发生变化} \\
+            \text{具体实现}
+            \begin{cases}
+                \text{以消去交叉项为目的} \\
+                \begin{aligned}
+                &\makecell{\text{除了交叉项} \\ \text{还有平方项}}
+                \begin{cases}
+                \begin{aligned}
+                    &x_1^2 + 2 x_2^2 + 5 x_3^2 + 2 x_1 x_2 + 2 x_1 x_3 + 6 x_2 x_3 \\
+                    =& x_1^2 + 2 x_1 (x_2 + x_3) + (x_2 + x_3)^2 +x_2^2 + 4 x_2 x_3 + 4 x_3^2 \\
+                    =& (x_1 + (x_2 + x_3))^2 + (x_2 + 2 x_3)^2
+                \end{aligned} \\
+                \Rightarrow \text{方程}
+                \begin{cases}
+                    y_1 = x_1 + x_2 +x _3 \\
+                    y_2 = x_2 + x_3 \\
+                    y_3 = x_3
+                \end{cases} 
+                \text{矩阵}
+                \begin{pmatrix}
+                    y_1 \\
+                    y_2 \\
+                    y_3
+                \end{pmatrix} = 
+                \begin{pmatrix}
+                    1 & 1 & 1 \\
+                    0 & 1 & 1 \\
+                    0 & 0 & 1
+                \end{pmatrix}
+                \begin{pmatrix}
+                    x_1 \\
+                    x_2 \\
+                    x_3
+                \end{pmatrix} \\
+                \text{理解可逆变换}
+                \begin{cases}
+                    \text{方程角度：可以反解} \\
+                    \text{矩阵角度：可逆}
+                \end{cases} \\
+                \text{最终：标准形为}~ y_1^2 + y_2^2
+                \end{cases} \\
+                &\makecell{\text{除了交叉项} \\ \text{没有平方项}}
+                \begin{cases}
+                    2 x_1 x_2 + 2 x_1 x_3 -6 x_2 x_3 \\
+                    \text{直接令} 
+                    \begin{cases}
+                        x_1 = y_1 + y_2 \\
+                        x_2 = y_1 - y_2 \\
+                        x_3 = y_3 \\
+                        x_4 = y_4 + y_5 \\
+                        x_5 = y_4 - y_5 \\
+                        \text{两两配对，直到只剩一个}
+                    \end{cases}
+                \end{cases}
+                \end{aligned}
+            \end{cases}
+        \end{cases} \\
+        \text{正交变换}
+        \begin{cases}
+            \text{定理：任何一个二次型都可通过正交变换化为标准形} \\
+            \text{正交变换既可判定类型，又保证形状不变（形状 = 长度 + 夹角）} \\
+            \text{具体操作}
+            \begin{cases}
+                \text{实对称矩阵必然可以正交相似对角化} \\
+                \text{存在正交矩阵 C} \\
+                \text{令~} X = CY \Rightarrow X^T A X = Y^T C^T ~A~ C Y = Y^T \Lambda Y \\
+                \Rightarrow A C = \Lambda C
+            \end{cases}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{矩阵合同}
+\begin{definition}
+    设 A B 为 n 阶方阵，若存在可逆矩阵 C，满足
+    \begin{equation*}
+        B = C^{T} A C
+    \end{equation*}
+    则称 A B 合同
+\end{definition}
+
+\begin{equation}
+    \text{合同矩阵的推论}
+    \begin{cases}
+        \text{合同矩阵之间的对称性相同} \\
+        \text{实对称矩阵 A B 合同} \Leftrightarrow \text{正（负）惯性系数相同}
+    \end{cases}
+\end{equation}
+
+\begin{equation}
+    \begin{cases}
+        \text{矩阵间的关系}
+        \begin{cases}
+            \text{矩阵等价：矩阵同型且秩相等} \\
+            \text{方阵相似：可逆矩阵 P，} P^{-1} A P = B \\
+            \text{方阵合同：可逆矩阵 C，} C^{T} A C = B \\
+        \end{cases} \\
+        \text{特殊矩阵的概念}
+        \begin{cases}
+            \text{正交矩阵：} AA^{T} = I\\
+            \text{实对称矩阵：} A = A^{T}
+        \end{cases} \\
+        \text{矩阵关系的推论}
+        \begin{cases}
+            \begin{aligned}
+            \text{矩阵等价}~ &^{\Leftarrow}_{\nRightarrow} ~\text{方阵相似} \\
+            \text{矩阵等价}~ &^{\Leftarrow}_{\nRightarrow} ~\text{方阵合同} \\
+            \text{方阵相似}~ &^{\nLeftrightarrow \text{(一般情况)}}_{\Leftrightarrow(CC^{T} = I)} ~\text{方阵合同}
+            \end{aligned}
+        \end{cases}
+\end{cases}
+\end{equation}
+
+\subsection{正定二次型}
+\begin{definition}
+    任一非零实向量 $X$，都使得二次型 $f(X) = X^{T} A X > 0$，\newline 则称 $f(X)$ 为正定二次型，$f(X)$ 的矩阵 $A$ 为正定二次矩阵 
+\end{definition}
+
+\begin{equation}
+    \begin{cases}
+        \text{必须方阵}
+        \begin{cases}
+            \text{逆矩阵} \\
+            \text{矩阵的幂} \\
+            \text{行列式} \\
+            \text{特征值} \\
+            \text{正交矩阵} \\
+            \text{方阵相似、合同}
+        \end{cases} \\
+        \text{必须对称：正定矩阵}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\begin{equation}
+    \text{正定}
+    \begin{cases}
+        \makecell{\text{充要条件：对于}\\ \text{实对称矩阵 A} \\ \text{A 是正定矩阵}} \Leftrightarrow 
+        \begin{cases}
+            f(X) \text{是正定二次型} \Leftrightarrow f(X)~\text{正惯性指数为 n} \\
+            \text{A 的特征值全为正数} \\
+            \text{A 与单位矩阵合同。即：存在可逆矩阵}~ C^{T}C = A \\
+            \text{A 的顺序主子式全大于 0}
+        \end{cases} \\
+        \text{必要条件}
+        \begin{cases}
+            \text{正定} ^{\Rightarrow}_{\nLeftarrow} a_{ii} > 0 \\
+            \text{负定} \Rightarrow a_{ii} < 0
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\begin{equation}
+    \text{负定的充要条件}
+    \begin{cases}
+        \text{其他条件就是正定充要条件取反} \\
+        \text{唯一不同：顺序主子式} 
+        \begin{cases}
+            ~1.~ -f_{\text{正定}} \Rightarrow f_{\text{负定}} \\
+            ~2.~ \text{矩阵 A 的顺序主子式满足}~ (-1)^k P_k > 0
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\begin{definition}
+    4 种二次型的定义：对于二次型 $f(X) = X^T A X$ 和任一非零实向量 $X$
+    \begin{equation}
+        \begin{cases}
+            \text{若} ~f(X) < 0~\text{，则是负定二次型} \\
+            \text{若} ~f(X) \leqslant 0~\text{，则是半负定二次型} \Rightarrow 
+            \begin{cases}
+            \lambda \leqslant 0 ~\text{但是正惯性指数 $=$ $0$} \\
+            \text{负惯性指数 $=$ 秩，且秩 $<$ n}
+            \end{cases} \\
+            \text{若} ~f(X) \geqslant 0~\text{，则是半正定二次型} \Rightarrow 
+            \begin{cases}
+            \lambda \geqslant 0 ~\text{但是负惯性指数 $=$ $0$} \\
+            \text{正惯性指数 $=$ 秩，且秩 $<$ n}
+            \end{cases} \\
+            \text{不定二次型：不是正定、负定、半正定、半负定的二次型。}
+        \end{cases}
+    \end{equation}
+\end{definition}
+
+\subsection{曲面与空间曲线}
+
+\section{线性变换与线性空间}

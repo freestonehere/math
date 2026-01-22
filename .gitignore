@@ -1,0 +1,35 @@
+# LaTeX intermediate and output files
+*.aux
+*.lof
+*.log
+*.lot
+*.fls
+*.out
+*.toc
+*.fmt
+*.fot
+*.cb
+*.cb2
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.nav
+*.snm
+*.vrb
+
+# Editors (TeXShop, etc.) backup files
+*.bak
+*.backup
+*.dvi
+*.ps
+*_minted*
+minted-output/
+*.thm
+
+# Directory for auxiliary outputs
+auto/
+build

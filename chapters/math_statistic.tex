@@ -1,0 +1,376 @@
+\chapter{数理统计}
+\section{大数定律与中心极限定理}
+\subsection{随机变量序列}
+
+\subsection{4 种收敛方式}
+
+\begin{equation}
+    \begin{cases}
+        \text{依概率收敛} \\
+        \text{依分布收敛} \\
+        \text{r 阶收敛} \\
+        \text{以概率 1 收敛（几乎处处收敛）}
+    \end{cases}
+\end{equation}
+
+\begin{theorem}
+    4 种收敛方式的强弱
+    \begin{equation}
+        \begin{rcases}
+        \text{几乎处处收敛} \\
+        \text{r 阶收敛}
+        \end{rcases}
+        \Rightarrow
+        \text{依概率收敛}
+        \Rightarrow
+        \text{依分布收敛}
+    \end{equation}
+\end{theorem}
+
+\clearpage
+
+\subsection{大数定律}
+\begin{theorem}
+    试验结果的算术平均值具有稳定性（依概率收敛）。\newline
+    研究随机变量序列 $\{X_n\}$ .
+\end{theorem}
+
+\subsubsection{切比雪夫大数定律}
+\begin{equation}
+    \begin{cases}
+        \text{2 个条件}
+        \begin{cases}
+            \{ X_n \} \text{两两不相关} 
+            \begin{cases}
+                \text{可能独立，也可能不独立} \\
+                \text{但独立一定不相关}
+            \end{cases} \\
+            \text{它们方差存在，且有共同上界}~~~~
+            \text{(也就是：方差存在，而且不趋于 0)}
+        \end{cases} \\
+        \text{收敛值：} \{ X_n \} ~\text{依概率收敛于期望}
+    \end{cases}
+\end{equation}
+
+\subsubsection{辛钦大数定律}
+\begin{equation}
+    \begin{cases}
+        \text{2 个条件}
+        \begin{cases}
+            \{ X_n \} \text{独立同分布} \\
+            \text{它们的期望存在}
+        \end{cases} \\
+        \text{收敛值：} \{ X_n \} ~\text{依概率收敛于期望}
+    \end{cases}
+\end{equation}
+
+\begin{theorem}
+    总结一下 2 个大数定律的条件，便于记忆和使用
+    \begin{equation}
+        \begin{cases}
+            \text{不相关} \\
+            \text{方差}
+        \end{cases}~~
+        \begin{cases}
+            \text{独立同分布} \\
+            \text{期望}
+        \end{cases}
+    \end{equation}
+\end{theorem}
+
+\subsubsection{伯努利大数定律（辛钦大数定律服从两点分布的特殊情况）}
+\begin{equation}
+    \begin{cases}
+        \text{2 个条件}
+        \begin{cases}
+            X_n \sim B(1, p) \\
+            \text{有}~ n_A ~\text{实验中，随机变量取值为 1}
+        \end{cases} \\
+        \text{收敛值：} \{ X_n \} ~\text{依概率收敛于期望 p} \\
+        \text{注意：整个序列就是服从两点分布，不是二项分布！}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{中心极限定理}
+\begin{theorem}
+    探讨：在什么条件下，~大量随机变量之和的分布~以~正态分布~为极限。\newline
+    和大数定律一样，也是研究随机变量序列~ $\{ X_n \}$ .
+\end{theorem}
+
+\subsubsection{独立同分布中心极限定理（林德伯格中心极限定理）}
+\begin{equation}
+    \begin{cases}
+        \text{2 个条件}
+        \begin{cases}
+            \{ X_n \} \text{独立同分布} \\
+            \text{期望、方差均存在}
+        \end{cases} \\
+        \text{近似正态分布：n 很大时，} \sum_{i = 1}^{n} X_i \sim (n\mu, n\sigma^2) \\
+    \end{cases}
+\end{equation}
+
+\subsubsection{棣莫弗-拉普拉斯中心极限定理（其实是服从两点分布的特殊情况）}
+\begin{equation}
+    \begin{cases}
+        \text{1 个条件}
+        \begin{cases}
+            X_n \sim B(n, p)
+        \end{cases} \\
+        \text{近似正态分布：n 很大时，} \sum_{i = 1}^{n} X_i \sim (np, np(1-p)) \\
+        \text{二项分布可加性：事实上，独立同分布时，} \sum_{i = 1}^{n} X_i ~\text{严格服从~二项分布}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\section{样本及抽样分布}
+\subsection{统计量}
+\begin{equation}
+    \text{概念}
+    \begin{cases}
+        \text{样本统计量本身是随机变量} \\
+        \text{样本统计量的观测值是一组常数} \\
+        \text{样本统计量的数字特征是常数（因为样本内部各随机变量独立同分布，且与总体同分布）}
+    \end{cases}
+\end{equation}
+
+\begin{equation}
+    \makecell{\text{样本统计量} \\ \text{与总体关系}}
+    \begin{cases}
+        \text{原点矩}
+        \begin{cases}
+            1.~ E(\overline{X}) = E(X) ~\text{(样本均值的期望)} \\
+            2.~ D(\overline{X}) = \frac{1}{n} D(X) ~\text{(样本均值的方差)}
+        \end{cases} \\ \\
+        \text{中心矩}
+        \begin{cases}
+            \begin{aligned}
+            3.~ &E(S^2) = \frac{n-1}{n} D(X) ~\text{(样本方差的期望)} \\
+            4.~ &E({S^{*}}^2) = D(X) ~\text{(修正样本方差的期望)} \\
+            &\Rightarrow \text{样本中心矩不是总体中心矩的无偏估计} \\
+            &\Rightarrow \text{但修正样本方差是总体方差的无偏估计}
+            \end{aligned}
+        \end{cases} \\ \\
+        \text{原点矩}
+        \begin{cases}
+            \begin{aligned}
+            5.~ &E(A_k) = \alpha_k ~\text{(样本 k 阶原点矩的期望)} \\
+            &\Rightarrow \text{样本原点矩是总体原点矩的无偏估计} \\
+            6.~ &{A_k} ~^{P}_{\rightarrow}~ \alpha_k ~\text{(样本 k 阶原点矩本身)}
+            \end{aligned}
+        \end{cases}
+    \end{cases} 
+\end{equation}
+
+\begin{equation*}
+    \text{修正样本方差：} {S^*}^2 = \frac{1}{n-1} \sum_{i = 1}^{n} X_i^2
+\end{equation*}
+
+\subsubsection{次序统计量}
+\begin{equation}
+    \begin{cases}
+        \begin{cases}
+            \text{样本内各随机变量独立同分布} \\
+            \text{但次序统计量中，样本各随机变量不再独立}
+        \end{cases} \\
+        \text{次序统计量中，角标带括号} \\
+        \begin{cases}
+            \text{最小次序统计量}~ X_{(1)}~~~ \rho_{X_{(1)}} (x) = n [~1-F(x)~]^{n-1} \rho(x) \\
+            \text{最大次序统计量}~ X_{(n)}~~~ \rho_{X_{(n)}} (x) = n [~F(x)~]^{n-1} \rho(x) \\
+            \text{其实可以根据分布函数推导得到！}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsubsection{经验分布函数（由次序统计量而来）}
+\begin{equation}
+    F_{n} (x) = 
+    \begin{cases}
+        \begin{aligned}
+            0,~~ & x < x_{(1)} \\
+            \frac{k}{n},~~ & x_{(k)} \leqslant x \leqslant x_{(k+1)}, ~~~k = 1, 2, \cdots, n-1 \\
+            1,~~ & x \geqslant x_{(n)}
+        \end{aligned}
+    \end{cases}
+\end{equation}
+
+\begin{theorem}
+    格里文科定理：$n \rightarrow \infty$~ 时，经验分布函数 ~$F_{n}(x)$ ~几乎处处收敛~ 于总体分布函数 ~$F(x)$~
+\end{theorem}
+
+\subsection{\texorpdfstring{$\chi^2$ 分布（平方和）}{卡方分布（平方和）}}
+\begin{equation}
+    \begin{cases}
+        \text{2 个条件}
+        \begin{cases}
+            \text{样本来自标准正态总体} ~~(\text{样本} \Rightarrow \text{暗含独立同分布的条件}) \\
+            \text{平方和}~~ \chi^2_n = \sum_{i=1}^n X_i^2 = X_1^2 + X_2^2 + \cdots + X_n^2
+        \end{cases} \\
+        \chi_{n}^2 \sim \chi^2(n) \\
+        \text{性质}
+        \begin{cases}
+            E(\chi^2) = n ~~~ D(\chi^2) = 2n \\
+            \text{独立的 $\chi^2$ 分布具有可加性} \\
+            n \rightarrow \infty \text{时，} \chi^2 \sim AN(n, 2n) ~~\text{（独立同分布中心极限定理）}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+
+\subsection{t 分布（一次比一次）}
+\begin{equation}
+    \begin{cases}
+        \text{4 个条件}
+        \begin{cases}
+            \begin{rcases}
+            \text{有标准正态变量}~ X \sim N(0, 1) \\
+            \text{又有 $\chi^2$ 变量}~ Y \sim \chi^2(n) \\
+            \end{rcases} \text{不要求 X Y 来自同一总体} \\
+            \text{二者相互独立} \\
+            T = \frac{X}{\sqrt{\frac{Y}{n}}} \sim t(n) ~~\text{（一次比一次）}
+        \end{cases} \\
+        \text{性质}
+        \begin{cases}
+            E(T) = 0 ~~~ D(T) = \frac{n}{n-2} (n > 2) \\
+            \text{密度函数关于 y 轴对称} \\
+            n \rightarrow \infty \text{时，} T \sim AN(0, 1) ~~\text{（独立同分布中心极限定理）}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\subsection{F 分布（平方和 比 平方和）}
+\begin{equation}
+    \begin{cases}
+        \text{4 个条件}
+        \begin{cases}
+            \text{有 $\chi^2$ 变量}~ X \sim \chi^2(n_1) \\
+            \text{又有 $\chi^2$ 变量}~ Y \sim \chi^2(n_2) \\
+            \text{二者相互独立} \\
+            F = \frac{\frac{X}{n_1}}{\frac{Y}{n_2}} \sim F(n_1, n_2) ~~\text{（平方和~比~平方和）}
+        \end{cases} \\
+        \text{性质}
+        \begin{cases}
+            \frac{1}{F} \sim F(n_1, n_2) \\
+            \text{若}~ T \sim t(n), ~\text{则}~ T^2 \sim F(1, n)
+            \begin{cases}
+                T^2 = \frac{X^2}{\frac{Y}{n}} ~\text{还真有道理} \\
+                \text{和的平方~比~平方和}
+            \end{cases}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\begin{equation}
+    \text{具有可加性的分布}
+    \begin{cases}
+        \begin{rcases}
+        \text{正态} \\
+        \text{二项} \\
+        \text{泊松} \\
+        \text{$\chi^2$}
+        \end{rcases} \text{它们独立时，就具有可加性}
+    \end{cases}
+\end{equation}
+
+\subsection{概率分布的分位数}
+\begin{equation}
+    \begin{cases}
+        P\{ X > x_{\alpha} \} = \alpha \Rightarrow x_{\alpha}~ \text{是上 $\alpha$ 分位点} \\
+        \makecell{\text{对称性：} \\ \text{不同分布的} \\ \text{对称性不同}}
+        \begin{cases}
+            \makecell{\text{标准正态分布} u_{\alpha}}
+            \begin{cases}
+                \varPhi (u_{\alpha}) = 1 - \alpha \\
+                u_{\alpha} = -u_{\alpha} ~~\text{（密度关于 y 轴对称）}
+            \end{cases} \\
+            \text{t 分布 $t_{\alpha}$：} t_{\alpha} = -t_{1-\alpha} ~~\text{（密度关于 y 轴对称）} \\
+            \chi^2 \text{分布 $\chi^2_{\alpha}$} \\
+            \text{F 分布 $F_{\alpha}$：} F_{\alpha} (n_1, n_2) = \frac{1}{F_{1-\alpha}(n_2, n_1)}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\section{点估计}
+\subsection{矩估计}
+\begin{equation}
+    \begin{cases}
+        \text{原理：样本矩依概率收敛于总体矩。} \\
+        \text{核心原则}
+        \begin{cases}
+            \text{总体的矩必须是含有未知参数的式子} \\
+            \text{由总体决定应该选哪一个矩}
+        \end{cases} \\
+        \text{缺点}
+        \begin{cases}
+            \text{一个未知参数的矩估计量并不总是唯一的} \\
+            \text{甚至矩估计量可能不存在（因为期望可能不存在）}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{极大似然估计}
+\begin{equation}
+    \begin{cases}
+        \text{原理：未知参数使这组观测值出现的可能性最大} \\
+        \text{步骤}
+        \begin{cases}
+            \text{似然函数} \\
+            \text{似然方程：先取对数，再求导} \\
+            \text{得到最大似然估计值}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{估计的优良性}
+\begin{equation}
+    \begin{cases}
+        \text{无偏}~~ E(\widehat{\theta} = \theta) \\
+        \text{有效}~~ D(\widehat{\theta_1}) < D(\widehat{\theta_2} ) \\
+        \text{相合}
+        \begin{cases}
+            \text{样本容量很大时，估计量收敛于参数} \\
+            \widehat{\theta} \text{~~}^{P}_{\longrightarrow}~~ \theta ~~\Leftrightarrow~~ [~ E(\widehat{\theta})\to\theta, D(\widehat{\theta})\to 0 ~] \\
+            \text{最大似然估计量唯一时，一般是相合估计} \\
+            \text{相合性是估计量应当满足的基本要求} \\
+            \text{要判定相合性，那就先判定无偏性。不无偏 $\Rightarrow$ 不相合}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\clearpage
+
+\section{区间估计}
+\begin{equation}
+    \text{置信区间}
+    \begin{cases}
+        \text{置信水平}~ 1-\alpha \\
+        \text{注意：是参数固定、区间可动}
+    \end{cases}
+\end{equation}
+
+\section{假设检验}
+\begin{equation}
+    \begin{cases}
+        \text{显著性水平}~ \alpha \\
+        \text{$\alpha$ 是条件概率（即：犯弃真错误的概率）} \\
+        \text{犯弃真错误的概率 = P\{拒绝 $H_0$ | $H_0$ 为真\}} \\
+        \makecell{\text{P 是根据样本计算的} \\ \text{实际弃真概率}}
+        \begin{cases}
+            P \leqslant \alpha \Rightarrow \text{拒绝 $H_0$} \\ \\
+            P > \alpha \Rightarrow \makecell{\text{$\alpha$ 是预先设定的风险}\\ \text{拒绝 $H_0$ 的风险太高} \\ \text{接受 $H_0$}}
+        \end{cases}
+    \end{cases}
+\end{equation}
+
+\subsection{正态总体假设检验}
+
+\subsection{线性回归假设检验}
+
