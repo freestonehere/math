@@ -229,6 +229,13 @@
 3. 其实就是 recipes 里面的顺序不一样，其他都没变
 
 ```json
+/*
+LaTeX Workshop 的 latexmk 或 pdflatex 在编译时，会切换工作目录到 outDir（即 build 文件夹）来运行。
+BibTeX 也在 build 目录中执行，因此它默认只会在 build 文件夹中查找 refs.bib，
+而你的 .bib 文件通常放在项目根目录（与主 .tex 文件同级），所以 BibTeX 找不到它。
+
+===> 解决办法：把 .bib 文件放到 build 目录中
+*/
 {
     "latex-workshop.latex.outDir": "%DIR%/build",
     "latex-workshop.latex.autoBuild.run": "onSave",
